@@ -1,0 +1,133 @@
+/* Global Styles */
+:root {
+    --primary-color: #2874f0; /* Flipkart Blue */
+    --secondary-color: #fb641b; /* Flipkart Orange */
+    --text-color: #212121;
+    --bg-color: #f1f3f6;
+    --white: #ffffff;
+    --gray: #878787;
+    --border-color: #e0e0e0;
+}
+
+body {
+    background-color: var(--bg-color);
+    font-family: 'Roboto', sans-serif; /* Material Design Font */
+    color: var(--text-color);
+}
+
+/* Material Design Utilities */
+.shadow-1 { box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24); }
+.shadow-2 { box-shadow: 0 3px 6px rgba(0,0,0,0.16), 0 3px 6px rgba(0,0,0,0.23); }
+.shadow-3 { box-shadow: 0 10px 20px rgba(0,0,0,0.19), 0 6px 6px rgba(0,0,0,0.23); }
+
+.card {
+    border: none;
+    border-radius: 4px; /* Material Card Radius */
+    background-color: var(--white);
+    transition: box-shadow 0.3s cubic-bezier(.25,.8,.25,1);
+}
+
+.card:hover {
+    box-shadow: 0 14px 28px rgba(0,0,0,0.25), 0 10px 10px rgba(0,0,0,0.22);
+}
+
+.btn-material {
+    border: none;
+    border-radius: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    padding: 10px 20px;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.btn-primary-material {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+.btn-primary-material:hover {
+    background-color: #1e5bbd;
+    box-shadow: 0 2px 4px -1px rgba(0,0,0,0.2), 0 4px 5px 0 rgba(0,0,0,0.14), 0 1px 10px 0 rgba(0,0,0,0.12);
+    color: var(--white);
+}
+
+.btn-secondary-material {
+    background-color: var(--secondary-color);
+    color: var(--white);
+}
+
+.btn-secondary-material:hover {
+    background-color: #d64d0d;
+    box-shadow: 0 2px 4px -1px rgba(0,0,0,0.2), 0 4px 5px 0 rgba(0,0,0,0.14), 0 1px 10px 0 rgba(0,0,0,0.12);
+    color: var(--white);
+}
+
+/* Form Inputs */
+.form-floating > .form-control:focus ~ label,
+.form-floating > .form-control:not(:placeholder-shown) ~ label {
+    color: var(--primary-color);
+}
+
+.form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: none; /* Remove Bootstrap default glow */
+    border-bottom: 2px solid var(--primary-color);
+}
+
+/* Navbar */
+.navbar {
+    background-color: var(--primary-color);
+    box-shadow: 0 2px 4px -1px rgba(0,0,0,0.2), 0 4px 5px 0 rgba(0,0,0,0.14), 0 1px 10px 0 rgba(0,0,0,0.12);
+}
+
+.navbar-brand, .nav-link {
+    color: var(--white) !important;
+}
+
+.nav-link.active {
+    font-weight: 700;
+}
+
+/* Snackbar */
+#snackbar {
+    visibility: hidden;
+    min-width: 250px;
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    border-radius: 2px;
+    padding: 16px;
+    position: fixed;
+    z-index: 1;
+    left: 50%;
+    bottom: 30px;
+    transform: translateX(-50%);
+    font-size: 14px;
+}
+
+#snackbar.show {
+    visibility: visible;
+    -webkit-animation: fadein 0.5s, fadeout 0.5s 2.5s;
+    animation: fadein 0.5s, fadeout 0.5s 2.5s;
+}
+
+@-webkit-keyframes fadein {
+    from {bottom: 0; opacity: 0;} 
+    to {bottom: 30px; opacity: 1;}
+}
+
+@keyframes fadein {
+    from {bottom: 0; opacity: 0;}
+    to {bottom: 30px; opacity: 1;}
+}
+
+@-webkit-keyframes fadeout {
+    from {bottom: 30px; opacity: 1;} 
+    to {bottom: 0; opacity: 0;}
+}
+
+@keyframes fadeout {
+    from {bottom: 30px; opacity: 1;}
+    to {bottom: 0; opacity: 0;}
+}
